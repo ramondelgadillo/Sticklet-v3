@@ -35,10 +35,9 @@ Built with React, React Router, Bootstrap, and `localStorage` for persistent not
 ## Screenshots
 
 ![Main Screen](images/StickletHomePage.png)  
-*Main screen showing sticky notes layout*
 
 ![Editing a Note](images/StickletNewNote.png)  
-*Editing interface with note input fields*
+
 
 ## 🚀 Getting Started
 

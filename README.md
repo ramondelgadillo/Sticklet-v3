@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# 🗒️ Sticklet
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A sleek, desktop-focused sticky notes app inspired by Apple Notes in dark mode.  
+Built with React, React Router, Bootstrap, and `localStorage` for persistent note-taking without a backend.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Features
 
-### `npm start`
+- Create, read, update, and delete sticky notes  
+- Title and body fields for each note  
+- Random pastel colors on notes to mimic sticky note aesthetics  
+- Home screen shows notes in a responsive grid layout  
+- Notes persist in browser `localStorage` for offline access  
+- Floating circular "+" button to add new notes  
+- Each note card includes edit (pen icon) and delete (trash icon) buttons  
+- Dark mode styling with very dark gray backgrounds and bright text  
+- Clean inputs with no visible outlines or borders, matching Apple Notes style  
+- Responsive and accessible UI optimized for desktop use  
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🧰 Tech Stack
 
-### `npm test`
+- React (Create React App)  
+- React Router for SPA navigation  
+- Bootstrap 5 for layout and components  
+- React Icons for consistent iconography  
+- Google Fonts (Roboto) for a modern, clean look  
+- Browser `localStorage` API for client-side persistence  
+- Custom CSS for dark mode and pastel styling  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Screenshots
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+![Main Screen](images/StickletHomePage.png)  
+*Main screen showing sticky notes layout*
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+![Editing a Note](images/StickletNewNote.png)  
+*Editing interface with note input fields*
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Getting Started
 
-### `npm run eject`
+Clone the repo and run the app locally:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git clone https://github.com/your-username/sticklet.git
+cd sticklet
+npm install
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This will launch the app in your browser at http://localhost:3000 with hot reload enabled.
+🗂️ Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+src/
+├── components/
+│   ├── FloatingButton.jsx    # Floating "+" button to add notes
+│   ├── NoteCard.jsx          # Individual note cards with edit/delete
+├── pages/
+│   ├── Home.jsx              # Main screen displaying all notes
+│   ├── NewNote.jsx           # New note creation form
+│   ├── EditNote.jsx          # Edit existing notes form
+├── utils.js                  # Helper functions (e.g., random pastel colors)
+├── App.jsx                   # Main app with routing setup
+├── index.css                 # Global dark mode and font styles
+├── App.css                   # Additional app-specific styles
+└── index.js                  # Entry point rendering App component
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+📝 How It Works
 
-## Learn More
+    Home Screen: Loads all notes from localStorage, displaying them in a grid with colored cards. Users can add new notes using the floating "+" button, edit existing notes via a pen icon, or delete notes via a trash icon on each card.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    New Note Page: Presents a minimalist form with no visible input borders for title and body. Upon saving, the note is saved with a random pastel color and timestamp, then stored in localStorage.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+    Edit Note Page: Similar form pre-populated with the selected note’s data. Users can update or delete the note. Navigation back to home is facilitated by a circular back button with a left arrow.
 
-### Code Splitting
+🎨 Design Choices
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+    Dark mode: Very dark gray backgrounds (#161618 / #212124) reduce eye strain and create a sleek modern feel.
 
-### Analyzing the Bundle Size
+    Pastel note colors: Random soft colors simulate real sticky notes and add visual interest without overwhelming the user.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+    Roboto font: Matches Apple Notes’ clean typography for professional appearance and readability.
 
-### Making a Progressive Web App
+    Borderless inputs: Mimic Apple Notes’ minimal input style focusing on content, not form controls.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+    Floating buttons: Circular, consistent buttons provide clear, accessible UI for primary actions (add, edit, delete).
 
-### Advanced Configuration
+🛠️ Future Improvements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+    Sync notes across devices via backend or cloud service
 
-### Deployment
+    Search and filter notes by title or content
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+    Tagging or categorization of notes
 
-### `npm run build` fails to minify
+    Rich text editing support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+    Mobile-friendly responsive enhancements

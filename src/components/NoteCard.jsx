@@ -1,10 +1,23 @@
 import React from "react";
-import { FaTrash, FaPen } from "react-icons/fa"; // Import icons for delete and edit buttons
-import { useNavigate } from "react-router-dom"; // For programmatic navigation after edit
+import { FaTrash, FaPen } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+
+function formatTimestamp(timestamp) {
+  if (!timestamp) return "Unknown";
+  const dateObj = new Date(timestamp);
+  return dateObj.toLocaleString("en-US", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
 
 function NoteCard({ note, handleDelete }) {
-  // Destructure properties from note object, add fallback defaults in case of missing values
-  const { id, title, body, color, lastUpdated } = note;
+  const { id, title, body, color, updated_at } = note;
   const navigate = useNavigate();
 
   return (
@@ -18,7 +31,6 @@ function NoteCard({ note, handleDelete }) {
         paddingBottom: "2.5rem",
       }}
     >
-      {/* Edit Button (top right) */}
       <button
         onClick={() => navigate(`/edit/${id}`)}
         className="btn btn-light btn-sm rounded-circle position-absolute"
@@ -38,19 +50,26 @@ function NoteCard({ note, handleDelete }) {
       </button>
 
       <div className="card-body text-dark">
-        <h5 className="card-title mb-2" style={{ fontWeight: "600", fontSize: "1.2rem" }}>
+        <h5
+          className="card-title mb-2"
+          style={{ fontWeight: "600", fontSize: "1.2rem" }}
+        >
           {title || "Untitled"}
         </h5>
-        <p className="card-text" style={{ fontSize: "0.9rem", color: "#444" }}>
+        <p
+          className="card-text"
+          style={{ fontSize: "0.9rem", color: "#444" }}
+        >
           {body?.slice(0, 80) || "No content"}
           {body?.length > 80 ? "..." : ""}
         </p>
       </div>
 
       <div className="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center px-3">
-        <small className="text-muted">Updated: {lastUpdated || "Unknown"}</small>
+        <small className="text-muted">
+          Updated: {formatTimestamp(updated_at)}
+        </small>
 
-        {/* Trash Button (bottom right) */}
         <button
           onClick={() => handleDelete(id)}
           className="btn btn-danger btn-sm rounded-circle shadow"

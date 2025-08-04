@@ -1,34 +1,60 @@
-# 🗒️ Sticklet
+# 🗒️ Sticklet v3
 
 A sleek, desktop-focused sticky notes app inspired by Apple Notes in dark mode.  
-Built with React, React Router, Bootstrap, and `localStorage` for persistent note-taking without a backend.
+Now upgraded with full-stack capabilities using SQLite and Express.js for persistent storage.
 
 ---
 
 ## ✨ Features
 
-- Create, read, update, and delete sticky notes  
-- Title and body fields for each note  
-- Random pastel colors on notes to mimic sticky note aesthetics  
-- Home screen shows notes in a responsive grid layout  
-- Notes persist in browser `localStorage` for offline access  
-- Floating circular "+" button to add new notes  
-- Each note card includes edit (pen icon) and delete (trash icon) buttons  
-- Dark mode styling with very dark gray backgrounds and bright text  
-- Clean inputs with no visible outlines or borders, matching Apple Notes style  
-- Responsive and accessible UI optimized for desktop use  
+- Create, read, update, and delete sticky notes (CRUD)
+- Title and body fields for each note
+- Random pastel colors assigned to each note for a sticky-note aesthetic
+- Home screen displays notes in a responsive grid layout
+- Notes are stored in a SQLite database via an Express.js backend
+- RESTful API used for communication between frontend and backend
+- Floating circular "+" button to add a new note
+- Edit (pen icon) and delete (trash icon) buttons on each note card
+- Dark mode UI inspired by Apple Notes
+- Responsive and accessible UI optimized for desktop users
 
 ---
 
 ## 🧰 Tech Stack
 
-- React (Create React App)  
-- React Router for SPA navigation  
-- Bootstrap 5 for layout and components  
-- React Icons for consistent iconography  
-- Google Fonts (Roboto) for a modern, clean look  
-- Browser `localStorage` API for client-side persistence  
-- Custom CSS for dark mode and pastel styling  
+### Frontend:
+- React (Vite)
+- React Router
+- Bootstrap 5
+- React Icons
+- Google Fonts (Roboto)
+- Custom CSS for dark mode and styling
+
+### Backend:
+- Node.js
+- Express.js
+- SQLite3
+
+---
+
+## 📁 Folder Structure
+
+
+Sticklet/
+├── client/ # Frontend React app
+│ ├── src/
+│ │ ├── components/ # Reusable UI components
+│ │ ├── pages/ # Page views (Home, EditNote, NewNote)
+│ │ ├── App.jsx
+│ │ ├── utils.js # Utility functions
+│ │ └── ...
+│ └── ...
+├── server/ # Backend Express API
+│ ├── db/ # SQLite database file
+│ ├── index.js # Entry point for the API
+│ ├── routes/notes.js # API routes for CRUD operations
+│ └── ...
+└── README.md
 
 ---
 
@@ -41,50 +67,53 @@ Built with React, React Router, Bootstrap, and `localStorage` for persistent not
 
 ## 🚀 Getting Started
 
-Clone the repo and run the app locally:
+### Prerequisites:
+- Node.js installed
+- SQLite3 installed and accessible from your terminal
+
+### 1. Clone the repo
 
 ```bash
 git clone https://github.com/your-username/sticklet.git
 cd sticklet
+
+Start the backend
+
+cd server
 npm install
-npm start
+node index.js
 
-This will launch the app in your browser at http://localhost:3000 with hot reload enabled.
-🗂️ Project Structure
 
-src/
-├── components/
-│   ├── FloatingButton.jsx    # Floating "+" button to add notes
-│   ├── NoteCard.jsx          # Individual note cards with edit/delete
-├── pages/
-│   ├── Home.jsx              # Main screen displaying all notes
-│   ├── NewNote.jsx           # New note creation form
-│   ├── EditNote.jsx          # Edit existing notes form
-├── utils.js                  # Helper functions (e.g., random pastel colors)
-├── App.jsx                   # Main app with routing setup
-├── index.css                 # Global dark mode and font styles
-├── App.css                   # Additional app-specific styles
-└── index.js                  # Entry point rendering App component
+Start the frontend
 
-📝 How It Works
+cd ../client
+npm install
+npm run dev
 
-    Home Screen: Loads all notes from localStorage, displaying them in a grid with colored cards. Users can add new notes using the floating "+" button, edit existing notes via a pen icon, or delete notes via a trash icon on each card.
 
-    New Note Page: Presents a minimalist form with no visible input borders for title and body. Upon saving, the note is saved with a random pastel color and timestamp, then stored in localStorage.
+📚 API Endpoints
 
-    Edit Note Page: Similar form pre-populated with the selected note’s data. Users can update or delete the note. Navigation back to home is facilitated by a circular back button with a left arrow.
+    GET /api/notes – Retrieve all notes
 
-🎨 Design Choices
+    GET /api/notes/:id – Retrieve a single note by ID
 
-    Dark mode: Very dark gray backgrounds (#161618 / #212124) reduce eye strain and create a sleek modern feel.
+    POST /api/notes – Create a new note
 
-    Pastel note colors: Random soft colors simulate real sticky notes and add visual interest without overwhelming the user.
+    PUT /api/notes/:id – Update a note
 
-    Roboto font: Matches Apple Notes’ clean typography for professional appearance and readability.
+    DELETE /api/notes/:id – Delete a note
 
-    Borderless inputs: Mimic Apple Notes’ minimal input style focusing on content, not form controls.
+📝 Design Overview
 
-    Floating buttons: Circular, consistent buttons provide clear, accessible UI for primary actions (add, edit, delete).
+    Dark mode: Inspired by Apple Notes with a clean, modern feel
+
+    Pastel colors: Random note background colors enhance visual organization
+
+    Floating buttons: Easily accessible actions for note creation
+
+    Minimalist inputs: Clean, borderless text fields focus on content
+
+    RESTful backend: SQLite + Express ensures notes persist beyond browser sessions
 
 🛠️ Future Improvements
 

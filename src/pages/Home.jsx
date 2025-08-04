@@ -3,30 +3,22 @@ import NoteCard from "../components/NoteCard";
 import FloatingButton from "../components/FloatingButton";
 
 function Home() {
-  // Initialize state for notes using data from localStorage
-  const [notes, setNotes] = useState(() => {
-    const saved = localStorage.getItem("notes");
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [notes, setNotes] = useState([]);
 
   useEffect(() => {
-    // Sync notes if localStorage changes from elsewhere
-    const handleStorageChange = () => {
-      const updatedNotes = JSON.parse(localStorage.getItem("notes")) || [];
-      setNotes(updatedNotes);
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
+    fetch("/api/notes")
+      .then((res) => res.json())
+      .then((data) => setNotes(data))
+      .catch((err) => console.error("Failed to load notes", err));
   }, []);
 
-  // Handle note deletion by ID
-  const handleDeleteNote = (idToDelete) => {    
-    const updatedNotes = notes.filter((note) => note.id !== idToDelete);  // Remove note with matching ID
-    localStorage.setItem("notes", JSON.stringify(updatedNotes));          // Save updated list to localStorage
-    setNotes(updatedNotes);                                               // Update local state
+  const handleDeleteNote = async (idToDelete) => {
+    try {
+      await fetch(`/api/notes/${idToDelete}`, { method: "DELETE" });
+      setNotes(notes.filter((note) => note.id !== idToDelete));
+    } catch (err) {
+      console.error("Failed to delete note", err);
+    }
   };
 
   return (
@@ -47,7 +39,6 @@ function Home() {
         </div>
       </div>
 
-      {/* Add Note Button */}
       <FloatingButton />
     </div>
   );

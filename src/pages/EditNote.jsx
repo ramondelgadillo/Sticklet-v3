@@ -1,64 +1,54 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";  // For routing and getting the note ID from URL
-import { FaArrowLeft } from "react-icons/fa";               // Back arrow icon
+import { useNavigate, useParams } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 
 function EditNote() {
-  const { id } = useParams();       // Get note ID from URL
-  const navigate = useNavigate();   // For navigation after update/delete
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  // State for note fields and metadata
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
-  const [noteIndex, setNoteIndex] = useState(null);
   const [color, setColor] = useState("#f5f5f5");
 
-  // Load note on component mount
   useEffect(() => {
-    const notes = JSON.parse(localStorage.getItem("notes")) || [];
-    // Find index of the note to be edited
-    const idx = notes.findIndex((n) => n.id === Number(id));
-    if (idx !== -1) {
-      const note = notes[idx];
-      setTitle(note.title);
-      setBody(note.body);
-      setColor(note.color);
-      setNoteIndex(idx);
-    } else {
-      navigate("/"); // If invalid ID, return to home
-    }
+    fetch(`/api/notes/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setTitle(data.title);
+        setBody(data.body);
+        setColor(data.color || "#f5f5f5");
+      })
+      .catch(() => navigate("/")); // Redirect if not found
   }, [id, navigate]);
 
-  const handleUpdate = () => {
+  const handleUpdate = async () => {
     if (!title.trim() || !body.trim()) return;
 
-    const updatedNote = {
-      id: Number(id),
-      title,
-      body,
-      color,
-      lastUpdated: new Date().toLocaleString(),
-    };
-
-    const notes = JSON.parse(localStorage.getItem("notes")) || [];
-    notes[noteIndex] = updatedNote;
-    localStorage.setItem("notes", JSON.stringify(notes));
-    navigate("/");
+    try {
+      await fetch(`/api/notes/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, body, color }),
+      });
+      navigate("/");
+    } catch (err) {
+      console.error("Failed to update note", err);
+    }
   };
 
-  // Handle note deletion
-  const handleDelete = () => {
-    if (window.confirm("Are you sure you want to delete this note?")) {
-      const notes = JSON.parse(localStorage.getItem("notes")) || [];
-      notes.splice(noteIndex, 1);
-      localStorage.setItem("notes", JSON.stringify(notes));
+  const handleDelete = async () => {
+    if (!window.confirm("Are you sure you want to delete this note?")) return;
+    try {
+      await fetch(`/api/notes/${id}`, { method: "DELETE" });
       navigate("/");
+    } catch (err) {
+      console.error("Failed to delete note", err);
     }
   };
 
   return (
     <div style={{ backgroundColor: "#212124" }} className="text-white min-vh-100 p-4">
       <div className="container" style={{ maxWidth: "700px" }}>
-        {/* Back Button + Page Title */}
         <div className="d-flex align-items-center mb-4">
           <button
             onClick={() => navigate("/")}
@@ -78,7 +68,6 @@ function EditNote() {
           <h2 className="m-0" style={{ fontWeight: "500" }}>Edit Note</h2>
         </div>
 
-        {/* Title */}
         <input
           type="text"
           className="form-control mb-3 border-0 bg-transparent text-white"
@@ -93,7 +82,6 @@ function EditNote() {
           }}
         />
 
-        {/* Body */}
         <textarea
           className="form-control mb-3 border-0 bg-transparent text-white"
           placeholder="Write your note here..."
@@ -109,7 +97,6 @@ function EditNote() {
           }}
         ></textarea>
 
-        {/* Button Row */}
         <div className="d-flex justify-content-between mt-4">
           <button
             onClick={handleUpdate}

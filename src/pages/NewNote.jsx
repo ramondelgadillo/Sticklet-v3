@@ -1,41 +1,37 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom"; // For redirecting after saving
-import { getRandomColor } from "../utils";      // Utility function for assigning note color
-import { FaArrowLeft } from "react-icons/fa";   // Left arrow icon for back button
+import { useNavigate } from "react-router-dom";
+import { getRandomColor } from "../utils";
+import { FaArrowLeft } from "react-icons/fa";
 
 function NewNote() {
-  // State to hold input data
-  const [title, setTitle] = useState(""); // Title input
-  const [body, setBody] = useState("");   // Body text
-  const navigate = useNavigate();         // Hook for navigation
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const navigate = useNavigate();
 
-  const handleSave = () => {
-    // Prevent saving if fields are empty or just whitespace
+  const handleSave = async () => {
     if (!title.trim() || !body.trim()) return;
 
-    // Create new note object
     const newNote = {
-      id: Date.now(),                              // Use timestamp as unique ID
       title,
       body,
-      color: getRandomColor(),                    // Assign a random pastel color
-      lastUpdated: new Date().toLocaleString(),   // Timestamp for display
+      color: getRandomColor(),
     };
 
-    // Get existing notes from localStorage
-    const existingNotes = JSON.parse(localStorage.getItem("notes")) || [];
-    // Add new note to the beginning
-    const updatedNotes = [newNote, ...existingNotes];
-    // Save back to localStorage
-    localStorage.setItem("notes", JSON.stringify(updatedNotes));
-    // Navigate back to home
-    navigate("/");
+    try {
+      await fetch("/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newNote),
+      });
+      navigate("/");
+    } catch (err) {
+      console.error("Failed to save note", err);
+    }
   };
 
   return (
     <div style={{ backgroundColor: "#212124" }} className="text-white min-vh-100 p-4">
       <div className="container" style={{ maxWidth: "700px" }}>
-        {/* Back Button + Page Title Row */}
         <div className="d-flex align-items-center mb-4">
           <button
             onClick={() => navigate("/")}
@@ -55,7 +51,6 @@ function NewNote() {
           <h2 className="m-0" style={{ fontWeight: "500" }}>New Note</h2>
         </div>
 
-        {/* Title Input */}
         <input
           type="text"
           className="form-control mb-3 border-0 bg-transparent text-white"
@@ -70,7 +65,6 @@ function NewNote() {
           }}
         />
 
-        {/* Body Textarea */}
         <textarea
           className="form-control mb-3 border-0 bg-transparent text-white"
           placeholder="Write your note here..."
@@ -86,7 +80,6 @@ function NewNote() {
           }}
         ></textarea>
 
-        {/* Save Button */}
         <button
           onClick={handleSave}
           className="btn btn-outline-light"
